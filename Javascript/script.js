@@ -277,7 +277,7 @@ const langButtons = document.querySelectorAll('.lang-btn');
 const desktopIndicator = document.querySelector('.lang-indicator');
 const mobileIndicator = document.querySelector('.lang-indicator-mobile');
 
-// 3. De centrale functie om taal en UI in één keer goed te zetten
+// 3. De centrale functie om taal, UI én afbeeldingen/persona's in één keer goed te zetten
 function applyLanguage(lang) {
     // Sla de gekozen taal op in de browser
     localStorage.setItem('selectedLanguage', lang);
@@ -305,11 +305,20 @@ function applyLanguage(lang) {
     if (mobileIndicator) {
         if (lang === 'en') {
             mobileIndicator.style.transform = 'translateX(4.40rem)';
-
         } else {
             mobileIndicator.style.transform = 'translateX(0rem)';
         }
     }
+
+    // --- NIEUW: Schakel de taal-specifieke content (zoals persona's) in of uit ---
+    const langContents = document.querySelectorAll('.lang-content');
+    langContents.forEach(el => {
+        if (el.getAttribute('data-lang') === lang) {
+            el.style.display = 'block'; // Toon de juiste taal
+        } else {
+            el.style.display = 'none';  // Verberg de andere taal
+        }
+    });
 
     // Vertaal alle tekst-elementen met data-i18n
     document.querySelectorAll('[data-i18n]').forEach(element => {
@@ -333,7 +342,7 @@ langButtons.forEach(button => {
     button.addEventListener('click', () => {
         const selectedLang = button.dataset.lang;
         
-        // Verander de taal (en beweeg de indicator)
+        // Verander de taal (en beweeg de indicator & wissel persona's)
         applyLanguage(selectedLang);
 
         // Wacht even zodat de gebruiker de taalkeuze ziet, sluit dan het menu
@@ -343,6 +352,11 @@ langButtons.forEach(button => {
             }
         }, 600); // 600ms pauze voor de visuele bevestiging
     });
+});
+
+// 5. Zorg dat de taal (en dus ook de juiste persona's) direct wordt toegepast bij het laden van de pagina
+document.addEventListener('DOMContentLoaded', () => {
+    applyLanguage(currentLang);
 });
 // 5. Voer de functie direct uit zodra de pagina laadt
 document.addEventListener('DOMContentLoaded', () => {
