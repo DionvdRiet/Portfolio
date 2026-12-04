@@ -512,6 +512,8 @@ function loadWebsiteCheck() {
     }
 }
 
+const mobileIndexNav = document.querySelector('.nav-home');
+
 function loadWebsite(){
 	document.body.style.overflowY = "hidden";
     document.getElementById('loadWebsite').style.opacity = "1";
@@ -540,6 +542,8 @@ function loadWebsite(){
        document.getElementById('welkom-bericht-title').style.opacity = "1";
        document.getElementById('welkom-bericht-title-mobile').style.opacity = "1";
        document.getElementById('welkom-bericht-tekst-desktop').style.opacity = "1";
+      mobileIndexNav.style.visibility = "visible";
+      mobileIndexNav.style.backgroundColor = "red";
 
 	}, 3000);
 
