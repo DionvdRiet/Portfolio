@@ -310,7 +310,7 @@ function applyLanguage(lang) {
         }
     }
 
-    // --- NIEUW: Schakel de taal-specifieke content (zoals persona's) in of uit ---
+    // --- Schakel de taal-specifieke content (zoals persona's) in of uit ---
     const langContents = document.querySelectorAll('.lang-content');
     langContents.forEach(el => {
         if (el.getAttribute('data-lang') === lang) {
@@ -319,6 +319,23 @@ function applyLanguage(lang) {
             el.style.display = 'none';  // Verberg de andere taal
         }
     });
+
+    // --- Wissel Affinity Map inzichten op basis van taal ---
+    const suffix = (lang === 'en') ? '_EN' : '';
+
+    const affinityDesk = document.getElementById('affinity-insights-desktop-src');
+    if (affinityDesk) {
+        affinityDesk.srcset = `Afbeeldingen/Roadmappie/Research/Affinity_Insights_Desktop${suffix}.png 1x, Afbeeldingen/Roadmappie/Research/Affinity_Insights_Desktop${suffix}@2x.png 2x`;
+    }
+
+    const affinityMob = document.getElementById('affinity-insights-mobile-img');
+    if (affinityMob) {
+        affinityMob.src = `Afbeeldingen/Roadmappie/Research/Affinity_Insights_Mobile${suffix}.png`;
+        affinityMob.srcset = `Afbeeldingen/Roadmappie/Research/Affinity_Insights_Mobile${suffix}.png 1x, Afbeeldingen/Roadmappie/Research/Affinity_Insights_Mobile${suffix}@2x.png 2x`;
+        affinityMob.alt = (lang === 'en')
+            ? 'Key insights from Affinity Map'
+            : 'Belangrijkste inzichten uit Affinity Map';
+    }
 
     // Vertaal alle tekst-elementen met data-i18n
     document.querySelectorAll('[data-i18n]').forEach(element => {
